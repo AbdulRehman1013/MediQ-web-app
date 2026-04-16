@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediQ | AI Doctor Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#66dbb4",
+                "on-primary-container": "#003023",
+                "outline": "#87948d",
+                "on-secondary-container": "#ffa58e",
+                "on-background": "#d8e2ff",
+                "surface-container": "#0f1f3d",
+                "primary": "#66dbb4",
+                "outline-variant": "#3d4944",
+                "surface": "#021230",
+                "on-primary-fixed": "#002117",
+                "primary-fixed": "#83f8cf",
+                "on-secondary-fixed-variant": "#891d00",
+                "on-error": "#690005",
+                "on-tertiary": "#5f150f",
+                "secondary": "#ffb4a2",
+                "surface-dim": "#021230",
+                "inverse-primary": "#006c52",
+                "tertiary-fixed": "#ffdad5",
+                "secondary-fixed": "#ffdad2",
+                "primary-container": "#20a380",
+                "tertiary-container": "#db7365",
+                "inverse-surface": "#d8e2ff",
+                "surface-container-high": "#1a2948",
+                "secondary-container": "#922000",
+                "on-tertiary-container": "#550e09",
+                "on-primary": "#003829",
+                "surface-container-lowest": "#000d28",
+                "on-secondary": "#611200",
+                "error": "#ffb4ab",
+                "on-tertiary-fixed-variant": "#7d2b23",
+                "inverse-on-surface": "#21304f",
+                "surface-variant": "#253453",
+                "on-surface-variant": "#bccac2",
+                "background": "#021230",
+                "surface-container-low": "#0a1b39",
+                "surface-bright": "#2a3958",
+                "secondary-fixed-dim": "#ffb4a2",
+                "on-tertiary-fixed": "#410001",
+                "surface-container-highest": "#253453",
+                "tertiary": "#ffb4a9",
+                "on-secondary-fixed": "#3c0700",
+                "error-container": "#93000a",
+                "on-primary-fixed-variant": "#00513d",
+                "tertiary-fixed-dim": "#ffb4a9",
+                "primary-fixed-dim": "#66dbb4",
+                "on-surface": "#d8e2ff",
+                "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(15, 31, 61, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 bg-[#021230]/70 backdrop-blur-xl bg-white/5 shadow-[0_10px_30px_rgba(2,18,48,0.5)]">
+<nav class="flex justify-between items-center px-10 py-4 w-full">
+<div class="text-2xl font-bold text-teal-400 tracking-tighter font-headline">MediQ</div>
+<div class="hidden md:flex gap-8 font-['Plus_Jakarta_Sans'] font-medium tracking-tight">
+<a class="text-slate-400 hover:text-teal-200 transition-all duration-300 active:scale-95 ease-out" href="#home">Home</a>
+<a class="text-teal-400 border-b-2 border-teal-400 pb-1 active:scale-95 ease-out" href="#ai-agent">AI Agent</a>
+<a class="text-slate-400 hover:text-teal-200 transition-all duration-300 active:scale-95 ease-out" href="#doctors">Doctors</a>
+<a class="text-slate-400 hover:text-teal-200 transition-all duration-300 active:scale-95 ease-out" href="#rx">Rx</a>
+<a class="text-slate-400 hover:text-teal-200 transition-all duration-300 active:scale-95 ease-out" href="#bookings">Bookings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all">settings</button>
+<img alt="Medical Professional Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" data-alt="Professional headshot of a female doctor in a white lab coat smiling warmly in a clinical hallway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmfDfxQBsiXGKYSr9CuJyq2EaeTIWksfnpix__GpJKHWMSCZwJTzhzqyFR6YYw9uOSWhdxL3dcp8xY7cLn3yYTR2nsN2UnhL7Jn3G5RY3Xuh0zJPukWzb0hWP9-FBz7xz3wP2WbKyl4TGVcSsQdk4-XxRYdIWEi5egs9WtQzJatVXWyKz32Ctg30QMgop0dRN_79cUgAR-sdngjUoo-cFOO4TKdzgBjEOIMOWF2zGesFph0DeEqKreASycHpTshovmBDCiG3xsdrw"/>
+</div>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12 md:py-20">
+<!-- Hero Profile Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+<!-- Left: Asymmetrical Profile Image/Bio -->
+<div class="lg:col-span-5 relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<img alt="Dr. Alistair Vance" class="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl" data-alt="A distinguished male doctor in a modern blue medical suit looking confidently at the camera, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4g1BDpdSyJsdnooZB3dEbXOhYN38330oYfhc9yUkcvWcsFvHDKUOVx5iClMmTxBi_r4BM2JugBWO06y2njaR-m0aLLQJTxFfoStNPmX1fFebxdSw1JIO07K6g3DH8mExHjAXhMV4ownQmm6UuJZkVtYfBH8zyxeuIJIU5kKScUWC_ttBxX-FafllzJB5g1sIXF3ZXOPDEZNThmQEJ2Bk6awrLT1bqq3nJtwiv9b6zIrcedzUwuPNfargX_HpexBw3cWzJiTX3Vlk"/>
+<div class="mt-8 space-y-4">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest rounded-full border border-primary/20">Cardiology</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest rounded-full border border-primary/20">Genetic Research</span>
+</div>
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tight leading-none">
+                            Dr. Alistair <br/><span class="text-primary">Vance</span>
+</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed font-body max-w-md">
+                            Specializing in non-invasive cardiology and precision diagnostics. Dr. Vance merges 15 years of clinical excellence with AI-assisted genetic screening to provide bespoke patient care.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right: Booking & Calendar -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Consultation Type Selector -->
+<div class="bg-surface-container-low p-8 rounded-xl border-l-4 border-primary">
+<h3 class="text-xs font-label uppercase tracking-[0.2em] text-on-surface-variant mb-6">Choose Consultation Mode</h3>
+<div class="grid grid-cols-3 gap-4">
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-primary bg-primary/10 text-primary transition-all">
+<span class="material-symbols-outlined" data-weight="fill">video_chat</span>
+<span class="text-sm font-semibold">Video</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-outline-variant bg-surface-container-high text-on-surface-variant hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm font-semibold">In-person</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-outline-variant bg-surface-container-high text-on-surface-variant hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-sm font-semibold">Chat</span>
+</button>
+</div>
+</div>
+<!-- Calendar Component -->
+<div class="bg-surface-container-high rounded-xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-headline font-bold">Available this week</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-white/5 rounded-full transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Days Grid -->
+<div class="grid grid-cols-7 gap-4 mb-10">
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Mon</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Tue</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Wed</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Thu</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Fri</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Sat</div>
+<div class="text-center text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Sun</div>
+<!-- Row 1 (Empty placeholders) -->
+<div class="h-10"></div><div class="h-10"></div>
+<button class="h-10 flex items-center justify-center rounded-lg hover:bg-primary/20 text-on-surface font-medium">1</button>
+<button class="h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold shadow-lg shadow-primary/20">2</button>
+<button class="h-10 flex items-center justify-center rounded-lg hover:bg-primary/20 text-on-surface font-medium">3</button>
+<button class="h-10 flex items-center justify-center rounded-lg hover:bg-primary/20 text-on-surface font-medium">4</button>
+<button class="h-10 flex items-center justify-center rounded-lg hover:bg-primary/20 text-on-surface font-medium">5</button>
+</div>
+<!-- Time Slots Bento Grid -->
+<h3 class="text-xs font-label uppercase tracking-[0.2em] text-on-surface-variant mb-4">Available Time Slots</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<button class="py-3 px-4 rounded-lg bg-surface-container-highest text-sm font-medium border border-outline-variant hover:border-primary transition-all">09:00 AM</button>
+<button class="py-3 px-4 rounded-lg bg-surface-container-highest text-sm font-medium border border-outline-variant hover:border-primary transition-all">10:30 AM</button>
+<button class="py-3 px-4 rounded-lg border-2 border-primary bg-primary/5 text-primary text-sm font-bold">01:15 PM</button>
+<button class="py-3 px-4 rounded-lg bg-surface-container-highest text-sm font-medium border border-outline-variant hover:border-primary transition-all">02:45 PM</button>
+<button class="py-3 px-4 rounded-lg bg-surface-container-highest text-sm font-medium border border-outline-variant hover:border-primary transition-all">04:00 PM</button>
+<button class="py-3 px-4 rounded-lg opacity-30 cursor-not-allowed bg-surface-container-low text-sm font-medium border border-outline-variant" disabled="">05:30 PM</button>
+</div>
+<div class="mt-10">
+<button id="confirm-booking" class="w-full py-5 bg-primary text-on-primary font-headline font-extrabold text-lg rounded-xl shadow-2xl hover:scale-[1.02] active:scale-95 transition-all">
+                            Confirm Booking
+                        </button>
+<p class="text-center text-xs text-on-surface-variant mt-4 font-body">No immediate charges. Insurance pre-authorization will follow.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Experience & Reviews Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Credentials Card -->
+<div class="md:col-span-1 space-y-6">
+<h2 class="text-3xl font-headline font-bold text-on-surface">Precision Expertise</h2>
+<div class="space-y-4">
+<div class="p-6 bg-surface-container rounded-xl border-l-2 border-secondary">
+<h4 class="font-bold text-secondary text-sm uppercase tracking-widest mb-1">Education</h4>
+<p class="text-on-surface">Johns Hopkins University</p>
+<p class="text-sm text-on-surface-variant">PhD in Clinical Cardiology</p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl">
+<h4 class="font-bold text-primary text-sm uppercase tracking-widest mb-1">Languages</h4>
+<p class="text-on-surface">English, German, French</p>
+</div>
+</div>
+</div>
+<!-- Reviews Bento Grid -->
+<div class="md:col-span-2 space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface">Patient Voices</h2>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-primary material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-primary font-bold">4.9</span>
+<span class="text-on-surface-variant text-sm">(128 Verified Reviews)</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Review 1 -->
+<div class="p-6 bg-surface-container rounded-xl border border-white/5 space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex gap-3 items-center">
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center font-bold text-primary">MS</div>
+<div>
+<h4 class="font-bold text-sm">Marcus S.</h4>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Verified Patient</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant italic leading-relaxed">
+                            "Dr. Vance explained my cardiovascular risk factors with incredible clarity. The AI screening he used gave me a peace of mind I haven't had in years."
+                        </p>
+</div>
+<!-- Review 2 -->
+<div class="p-6 bg-surface-container rounded-xl border border-white/5 space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex gap-3 items-center">
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center font-bold text-secondary">EL</div>
+<div>
+<h4 class="font-bold text-sm">Elena L.</h4>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Verified Patient</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant italic leading-relaxed">
+                            "Modern approach to medicine. The tele-health session was as thorough as an in-person visit. Highly recommended for busy professionals."
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Assistant & Rx Section -->
+<section class="max-w-7xl mx-auto px-6 pb-20 md:pb-24">
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+  <div id="ai-agent" class="glass-panel rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">AI Symptom Checker</div>
+        <h2 class="mt-2 text-2xl md:text-3xl font-headline font-bold text-on-surface">Talk to MediQ AI</h2>
+        <p class="mt-3 max-w-2xl text-sm md:text-base leading-7 text-on-surface-variant">
+          Describe how you feel and the assistant will flag emergencies, suggest possible causes, and recommend the most relevant specialist.
+        </p>
+      </div>
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+        <span class="material-symbols-outlined text-[30px]">smart_toy</span>
+      </div>
+    </div>
+    <div id="ai-feed" class="mt-6 space-y-3 max-h-[420px] overflow-y-auto pr-2"></div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="button" class="ai-chip rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary" data-prompt="I have headache and fever">Headache + fever</button>
+      <button type="button" class="ai-chip rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary" data-prompt="I have chest pain and shortness of breath">Chest pain</button>
+      <button type="button" class="ai-chip rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary" data-prompt="I have a child with fever and cough">Child fever</button>
+      <button type="button" class="ai-chip rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary" data-prompt="I need help choosing a specialist in Karachi">Find specialist</button>
+    </div>
+    <div class="mt-4 flex flex-col gap-3 md:flex-row">
+      <textarea id="ai-input" rows="3" class="flex-1 rounded-2xl border border-white/5 bg-surface-container-highest px-4 py-3 text-sm text-on-surface placeholder:text-slate-400 focus:border-primary/40 focus:ring-2 focus:ring-primary/20" placeholder="Tell MediQ what you are feeling..."></textarea>
+      <button id="ai-send" class="rounded-2xl bg-primary px-6 py-4 font-headline text-sm font-bold text-on-primary transition hover:bg-teal-dark md:w-40">Ask AI</button>
+    </div>
+    <div class="mt-4 rounded-2xl bg-warn/15 px-4 py-3 text-xs leading-6 text-warn">
+      MediQ AI is not a substitute for professional medical advice. Always consult a licensed physician for diagnosis and treatment.
+    </div>
+  </div>
+
+  <div id="rx" class="glass-panel rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">Prescription Explainer</div>
+        <h2 class="mt-2 text-2xl md:text-3xl font-headline font-bold text-on-surface">Upload or paste medicines</h2>
+        <p class="mt-3 max-w-2xl text-sm md:text-base leading-7 text-on-surface-variant">
+          Paste medicine names to get a simple explanation of purpose, dosage guidance, side effects, and key warnings.
+        </p>
+      </div>
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/15 text-secondary">
+        <span class="material-symbols-outlined text-[30px]">receipt_long</span>
+      </div>
+    </div>
+
+    <textarea id="rx-input" rows="5" class="mt-6 w-full rounded-2xl border border-white/5 bg-surface-container-highest px-4 py-3 text-sm text-on-surface placeholder:text-slate-400 focus:border-primary/40 focus:ring-2 focus:ring-primary/20" placeholder="Example: Paracetamol 500mg, Azithromycin, Cetirizine"></textarea>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button id="rx-explain" class="rounded-2xl bg-primary px-6 py-3 font-headline text-sm font-bold text-on-primary transition hover:bg-teal-dark">Explain prescription</button>
+      <button id="rx-demo" class="rounded-2xl border border-primary/20 bg-white/5 px-6 py-3 font-headline text-sm font-bold text-on-surface transition hover:border-primary/40 hover:bg-primary/10">Load demo</button>
+    </div>
+    <div id="rx-results" class="mt-6 space-y-4"></div>
+    <div class="mt-4 rounded-2xl bg-warn/15 px-4 py-3 text-xs leading-6 text-warn">
+      MediQ AI is not a substitute for professional medical advice. Always follow your doctor's instructions and pharmacist guidance.
+    </div>
+  </div>
+</div>
+</section>
+<div id="mediq-toast" class="fixed right-6 top-24 z-50 hidden max-w-sm rounded-2xl bg-surface-container-high px-4 py-3 shadow-soft">
+  <div id="mediq-toast-title" class="text-sm font-bold text-on-surface">Saved</div>
+  <div id="mediq-toast-body" class="mt-1 text-sm text-on-surface-variant"></div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-16 border-t border-white/5 bg-[#021230]">
+<div class="flex flex-col md:flex-row justify-between items-center px-20 max-w-full">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-bold text-teal-400 font-headline mb-2">MediQ</div>
+<p class="font-['Manrope'] text-sm uppercase tracking-widest text-slate-500">© 2026 MediQ Healthcare. Clinical Precision. Human Pulse.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-sm uppercase tracking-widest text-slate-500 hover:text-coral-300 transition-colors opacity-90 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['Manrope'] text-sm uppercase tracking-widest text-slate-500 hover:text-coral-300 transition-colors opacity-90 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['Manrope'] text-sm uppercase tracking-widest text-slate-500 hover:text-coral-300 transition-colors opacity-90 hover:opacity-100" href="#">Medical Ethics</a>
+<a class="font-['Manrope'] text-sm uppercase tracking-widest text-slate-500 hover:text-coral-300 transition-colors opacity-90 hover:opacity-100" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+  const aiFeed = document.getElementById('ai-feed');
+  const aiInput = document.getElementById('ai-input');
+  const aiSend = document.getElementById('ai-send');
+  const rxInput = document.getElementById('rx-input');
+  const rxExplain = document.getElementById('rx-explain');
+  const rxDemo = document.getElementById('rx-demo');
+  const rxResults = document.getElementById('rx-results');
+  const toast = document.getElementById('mediq-toast');
+  const toastTitle = document.getElementById('mediq-toast-title');
+  const toastBody = document.getElementById('mediq-toast-body');
+  const confirmBooking = document.getElementById('confirm-booking');
+  const API_BASE = window.location.origin;
+
+  const emergencyKeywords = ['chest pain', 'difficulty breathing', 'shortness of breath', 'stroke', 'unconscious', 'severe bleeding', 'fainting', "can't breathe", 'cannot breathe'];
+  const symptomLibrary = [
+    { specialty: 'General Physician', keywords: ['fever', 'cough', 'cold', 'fatigue', 'body ache', 'flu', 'sore throat'], causes: ['viral infection', 'influenza', 'dehydration'], advice: ['Rest and hydrate well.', 'Track your temperature and symptoms.', 'Use paracetamol only as directed by a doctor.'], followUp: 'Do you also have a cough, sore throat, or body aches?' },
+    { specialty: 'Cardiologist', keywords: ['heart', 'palpitations', 'chest tightness', 'blood pressure', 'pressure in chest'], causes: ['blood pressure fluctuation', 'anxiety', 'cardiac irritation'], advice: ['Avoid exertion until evaluated.', 'Check if pain spreads to the arm, jaw, or back.', 'Seek urgent care if symptoms intensify.'], followUp: 'Does the discomfort worsen with activity or stress?' },
+    { specialty: 'Neurologist', keywords: ['headache', 'migraine', 'dizziness', 'vision', 'numb', 'tingling'], causes: ['tension headache', 'migraine', 'sinus pressure'], advice: ['Rest in a quiet room.', 'Drink water and avoid skipping meals.', 'Limit screen time if it worsens the pain.'], followUp: 'Is the headache one-sided or does it come with nausea or light sensitivity?' },
+    { specialty: 'Pediatrician', keywords: ['child', 'kid', 'baby', 'fever in child', 'baby cough'], causes: ['childhood viral infection', 'fever from infection', 'hydration issue'], advice: ['Keep the child hydrated.', 'Watch for breathing changes or lethargy.', 'Follow age-appropriate dosing only.'], followUp: 'How old is the child and what symptoms are most concerning?' },
+    { specialty: 'Dermatologist', keywords: ['rash', 'acne', 'itch', 'itching', 'skin', 'eczema'], causes: ['allergic reaction', 'contact dermatitis', 'acne flare'], advice: ['Avoid new skincare products for now.', 'Keep the area clean and dry.', 'Take a clear photo if the rash changes.'], followUp: 'Did anything new touch the skin recently?' },
+    { specialty: 'ENT Specialist', keywords: ['ear pain', 'sore throat', 'sinus', 'blocked nose', 'hearing'], causes: ['sinus inflammation', 'throat infection', 'ear infection'], advice: ['Use warm fluids and rest your voice.', 'Avoid cotton buds in the ear.', 'Seek care if fever persists.'], followUp: 'Is the pain more in the ear, throat, or sinuses?' }
+  ];
+  const rxLibrary = {
+    paracetamol: { name: 'Paracetamol', generic: 'Acetaminophen', purpose: 'Helps reduce fever and relieve mild to moderate pain.', dosage: 'Take exactly as prescribed; do not exceed the daily limit on the package or from your doctor.', warnings: ['Avoid mixing with other cold/flu medicines that also contain paracetamol.', 'Use caution with liver disease.'], sideEffects: ['Nausea', 'Rare rash', 'Liver irritation if overused'] },
+    ibuprofen: { name: 'Ibuprofen', generic: 'NSAID', purpose: 'Reduces inflammation, pain, and fever.', dosage: 'Usually taken after food to reduce stomach irritation, but follow your prescription.', warnings: ['Avoid if you have a history of stomach ulcers or kidney problems unless your doctor approved it.'], sideEffects: ['Stomach upset', 'Acid reflux', 'Dizziness'] },
+    azithromycin: { name: 'Azithromycin', generic: 'Macrolide antibiotic', purpose: 'Treats certain bacterial infections.', dosage: 'Take the full course exactly as prescribed, even if you feel better.', warnings: ['Do not stop early unless your doctor tells you to.', 'Some medicines can interact with it.'], sideEffects: ['Loose stools', 'Nausea', 'Mild abdominal discomfort'] },
+    cetirizine: { name: 'Cetirizine', generic: 'Antihistamine', purpose: 'Helps with allergy symptoms like sneezing, runny nose, and itching.', dosage: 'Often taken once daily; follow the label or your doctor\'s advice.', warnings: ['May cause drowsiness in some people.', 'Avoid driving if you feel sleepy.'], sideEffects: ['Sleepiness', 'Dry mouth', 'Headache'] },
+    metformin: { name: 'Metformin', generic: 'Antidiabetic medicine', purpose: 'Helps manage blood sugar in type 2 diabetes.', dosage: 'Usually taken with meals to reduce stomach upset, but follow your prescription.', warnings: ['Do not change your dose without medical advice.', 'Tell your doctor if you have kidney issues.'], sideEffects: ['Bloating', 'Nausea', 'Loose stools'] },
+    omeprazole: { name: 'Omeprazole', generic: 'Proton pump inhibitor', purpose: 'Reduces stomach acid and helps with reflux or ulcer-related symptoms.', dosage: 'Often taken before meals; follow your prescription carefully.', warnings: ['Long-term use should be reviewed by a doctor.', 'Mention other stomach medicines you take.'], sideEffects: ['Headache', 'Bloating', 'Nausea'] }
+  };
+
+  async function apiJson(path, payload) {
+    try {
+      const response = await fetch(`${API_BASE}${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        return null;
+      }
+      return await response.json();
+    } catch {
+      return null;
+    }
+  }
+
+  const feeds = [];
+  const escape = (value = '') => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+  const showToast = (title, body) => {
+    toastTitle.textContent = title;
+    toastBody.textContent = body;
+    toast.classList.remove('hidden');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+  };
+  const renderFeed = () => {
+    aiFeed.innerHTML = feeds.map((item) => {
+      const bubble = item.role === 'user'
+        ? 'ml-auto bg-primary text-on-primary rounded-[1.5rem_1.5rem_0.4rem_1.5rem]'
+        : 'mr-auto bg-surface-container-high text-on-surface rounded-[1.5rem_1.5rem_1.5rem_0.4rem]';
+      const content = item.html ? item.content : `<div class="whitespace-pre-wrap">${escape(item.content)}</div>`;
+      return `<div class="mb-3 flex ${item.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[92%] ${bubble} px-4 py-3 text-sm leading-6 shadow-lg">${content}</div></div>`;
+    }).join('');
+    aiFeed.scrollTop = aiFeed.scrollHeight;
+  };
+  const push = (role, content, html = false) => {
+    feeds.push({ role, content, html });
+    renderFeed();
+  };
+  const matchSymptom = (text) => {
+    const lower = text.toLowerCase();
+    let best = symptomLibrary[0];
+    let score = -1;
+    symptomLibrary.forEach((item) => {
+      const current = item.keywords.reduce((sum, keyword) => sum + (lower.includes(keyword) ? 1 : 0), 0);
+      if (current > score) {
+        score = current;
+        best = item;
+      }
+    });
+    return best;
+  };
+  const buildAiHtml = (text) => {
+    if (emergencyKeywords.some((keyword) => text.toLowerCase().includes(keyword))) {
+      return `
+        <div class="rounded-[1.5rem] border border-danger/30 bg-danger/10 p-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-danger/20 text-danger"><span class="material-symbols-outlined">emergency</span></div>
+            <div><div class="text-xs font-semibold uppercase tracking-[0.26em] text-danger">Emergency detected</div><div class="mt-1 text-lg font-bold text-on-surface">Please seek immediate care now</div></div>
+          </div>
+          <div class="mt-4 space-y-2 text-sm leading-6 text-on-surface-variant">
+            <p>Symptoms like chest pain or trouble breathing can be serious. Call <span class="font-bold text-danger">1122</span> or go to the nearest emergency department.</p>
+            <p>Do not wait for a normal booking flow if symptoms are severe or worsening.</p>
+          </div>
+        </div>`;
+    }
+    const match = matchSymptom(text);
+    return `
+      <div class="space-y-3">
+        <div class="rounded-[1.5rem] bg-surface-container-high/80 p-4">
+          <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Possible causes</div>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-on-surface-variant">${match.causes.map((cause) => `<li>${escape(cause)}</li>`).join('')}</ul>
+        </div>
+        <div class="rounded-[1.5rem] bg-surface-container-high/80 p-4">
+          <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Recommended specialist</div>
+          <div class="mt-2 text-lg font-bold text-on-surface">${escape(match.specialty)}</div>
+        </div>
+        <div class="rounded-[1.5rem] bg-surface-container-high/80 p-4">
+          <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Immediate advice</div>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-on-surface-variant">${match.advice.map((tip) => `<li>${escape(tip)}</li>`).join('')}</ul>
+        </div>
+        <div class="rounded-[1.5rem] bg-surface-container-high/80 p-4">
+          <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Follow-up question</div>
+          <div class="mt-2 text-sm leading-6 text-on-surface-variant">${escape(match.followUp)}</div>
+        </div>
+      </div>`;
+  };
+  const sendAi = async (text) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    push('user', trimmed);
+    push('assistant', 'Thinking...');
+    const response = await apiJson('/api/ai/chat', { message: trimmed });
+    feeds.pop();
+    if (response?.html) {
+      push('assistant', response.html, true);
+    } else {
+      push('assistant', buildAiHtml(trimmed), true);
+    }
+    if (emergencyKeywords.some((keyword) => trimmed.toLowerCase().includes(keyword))) {
+      showToast('Emergency detected', 'Symptoms need immediate medical attention.');
+    }
+  };
+  const explainRx = async (text) => {
+    const response = await apiJson('/api/ai/rx-explain', { text });
+    if (response?.html) {
+      rxResults.innerHTML = response.html;
+      showToast('Prescription explained', 'Generated medicine guidance from the OpenAI backend.');
+      return;
+    }
+    const items = text.trim().toLowerCase().split(/[\n,;]+/).map((item) => item.trim()).filter(Boolean);
+    const meds = (items.length ? items : ['Paracetamol', 'Ibuprofen', 'Cetirizine']).map((item) => rxLibrary[Object.keys(rxLibrary).find((key) => item.includes(key)) || 'paracetamol']);
+    rxResults.innerHTML = meds.map((med) => `
+      <article class="rounded-[1.5rem] bg-surface-container-high/80 p-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Medicine</div>
+            <h3 class="mt-1 font-headline text-xl font-bold text-on-surface">${escape(med.name)}</h3>
+            <p class="mt-1 text-sm text-on-surface-variant">${escape(med.generic)}</p>
+          </div>
+          <div class="rounded-full bg-secondary/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-secondary">Side effects</div>
+        </div>
+        <p class="mt-4 text-sm leading-6 text-on-surface-variant">${escape(med.purpose)}</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl bg-surface-container-low/70 p-3"><div class="text-[11px] uppercase tracking-[0.24em] text-on-surface-variant">How to take</div><div class="mt-1 text-sm leading-6 text-on-surface">${escape(med.dosage)}</div></div>
+          <div class="rounded-2xl bg-surface-container-low/70 p-3"><div class="text-[11px] uppercase tracking-[0.24em] text-on-surface-variant">Warnings</div><ul class="mt-1 list-disc space-y-1 pl-4 text-sm leading-6 text-on-surface">${med.warnings.map((warning) => `<li>${escape(warning)}</li>`).join('')}</ul></div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">${med.sideEffects.map((effect) => `<span class="rounded-full bg-warn/15 px-3 py-1 text-xs font-semibold text-warn">${escape(effect)}</span>`).join('')}</div>
+      </article>
+    `).join('');
+    showToast('Prescription explained', 'Generated medicine guidance from the pasted text or demo data.');
+  };
+
+  feeds.push({ role: 'assistant', html: true, content: `
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-[0.26em] text-primary">Welcome to MediQ AI</div>
+      <p class="mt-2 text-sm leading-6 text-on-surface-variant">Tell me what you are feeling, and I will help you decide whether to rest, book a specialist, or seek urgent care.</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-on-surface-variant">Symptom checker</span>
+        <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-on-surface-variant">Doctor recommendation</span>
+        <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-on-surface-variant">Emergency flagging</span>
+      </div>
+      <div class="mt-4 rounded-2xl bg-warn/15 px-4 py-3 text-xs leading-5 text-warn">MediQ AI is not a substitute for professional medical advice. Always consult a licensed physician for diagnosis and treatment.</div>
+    </div>
+  `});
+  renderFeed();
+  explainRx('Paracetamol, Azithromycin');
+
+  document.querySelectorAll('.ai-chip').forEach((button) => {
+    button.addEventListener('click', () => sendAi(button.dataset.prompt || ''));
+  });
+  aiSend.addEventListener('click', () => sendAi(aiInput.value));
+  aiInput.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      sendAi(aiInput.value);
+    }
+  });
+  rxExplain.addEventListener('click', () => explainRx(rxInput.value));
+  rxDemo.addEventListener('click', () => {
+    rxInput.value = 'Paracetamol 500mg, Azithromycin, Cetirizine';
+    explainRx(rxInput.value);
+  });
+  confirmBooking.addEventListener('click', () => {
+    showToast('Booking confirmed', 'Your appointment request is ready to send to the backend.');
+  });
+})();
+</script>
+</body></html>
